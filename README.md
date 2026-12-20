@@ -360,25 +360,5 @@ kubectl exec $POD -c multitool -- tail -f /data/sc-file.txt
 
 ---
 
-## Чек-лист для проверки
 
-- [ ] Все манифесты в репозитории: `containers-data-exchange.yaml`, `pv-pvc.yaml`, `sc.yaml`.
-- [ ] Скриншоты для каждого шага (особенно `describe`, статусы PV/PVC, вывод `tail -f`).
-- [ ] Пояснения по поведению PV при `Retain` и после удаления.
-- [ ] Демонстрация работы `WaitForFirstConsumer` (PVC до и после запуска пода).
 
----
-
-## Очистка ресурсов
-
-После сдачи работы удалите ресурсы, чтобы не занимать место:
-
-```bash
-kubectl delete deployments,pvc,pv,storageclasses --all
-```
-
-> **Важно:** файлы на диске (`/data/pv-local`, `/data/pv-sc`) останутся — их нужно удалить вручную, если они больше не нужны:
-
-```bash
-sudo rm -rf /data/pv-local/* /data/pv-sc/*
-```
