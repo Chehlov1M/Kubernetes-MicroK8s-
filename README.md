@@ -4,21 +4,6 @@
 
 **Стек:** Kubernetes (MicroK8s), `kubectl`, образы `busybox`, `wbitt/network-multitool`.
 
-## Подготовка окружения
-
-Перед запуском манифестов убедитесь, что:
-
-- MicroK8s установлен и кластер готов: `microk8s status --wait-ready`
-- `kubectl` настроен: `sudo snap alias microk8s.kubectl kubectl`
-- Пользователь добавлен в группу `microk8s`: `sudo usermod -a -G microk8s $USER`
-- Созданы директории на ноде для hostPath (это важно для PV):
-
-```bash
-sudo mkdir -p /data/pv-local /data/pv-sc
-sudo chmod 777 /data/pv-local /data/pv-sc
-```
-
----
 
 ## Задание 1. Volume: обмен данными между контейнерами
 
@@ -177,7 +162,7 @@ spec:
           claimName: pvc-local
 ```
 
-### Демонстрация и скриншоты (по шагам)
+### Демонстрация и скриншоты 
 
 1. **Создание ресурсов и проверка статуса:**
 
@@ -187,7 +172,8 @@ kubectl get pv,pvc
 kubectl get pods
 ```
 
-*Скриншот:* PV в статусе `Available`, PVC — `Bound`.
+![*Скриншот:* PV в статусе `Available`, PVC — `Bound`.](tail_f.png)
+
 
 2. **Проверка маунтов в поде:**
 
@@ -336,7 +322,8 @@ kubectl apply -f sc.yaml
 kubectl get sc,pv,pvc
 ```
 
-*Скриншот до запуска пода:* PVC в статусе `Pending` (ожидает потребителя).
+![*Скриншот до запуска пода:* PVC в статусе `Pending` (ожидает потребителя).](pending.png)
+
 
 2. **Запуск пода и бинд PVC:**
 
@@ -345,7 +332,8 @@ kubectl get pods
 kubectl get pvc
 ```
 
-*Скриншот после запуска:* PVC переходит в `Bound` благодаря `WaitForFirstConsumer`.
+![*Скриншот после запуска:* PVC переходит в `Bound` благодаря `WaitForFirstConsumer`.](bound.png)
+
 
 3. **Чтение данных:**
 
@@ -354,7 +342,8 @@ POD=$(kubectl get pod -l app=data-exchange-sc -o name)
 kubectl exec $POD -c multitool -- tail -f /data/sc-file.txt
 ```
 
-*Скриншот:* новые строки каждые 5 секунд.
+![*Скриншот:* новые строки каждые 5 секунд.](tail.png)
+
 
 ### Пояснение
 
