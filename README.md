@@ -79,13 +79,15 @@ kubectl get pods -l app=data-exchange
 
 ![*Скриншот:* список подов, статус `Running`.](running_1.png)
 
+
 2. **Описание пода (проверка маунтов):**
 
 ```bash
 kubectl describe pod -l app=data-exchange
 ```
 
-*На скриншоте:* в секции `Volumes` виден `shared-data` типа `emptyDir`, в `Containers` у обоих контейнеров — `volumeMounts` на `/data`.
+![*Скриншот:*в секции `Volumes` виден `shared-data` типа `emptyDir`, в `Containers` у обоих контейнеров — `volumeMounts` на `/data`.](data_exchange.png)
+
 
 3. **Чтение файла в реальном времени:**
 
@@ -94,9 +96,9 @@ POD=$(kubectl get pod -l app=data-exchange -o name)
 kubectl exec $POD -c multitool -- tail -f /data/shared-file.txt
 ```
 
-*Скриншот:* вывод `tail -f`, где строки появляются каждые 5 секунд.
 
----
+![*Скриншот:* вывод `tail -f`, где строки появляются каждые 5 секунд.](tail_f.png)
+
 
 ## Задание 2. PV и PVC
 
