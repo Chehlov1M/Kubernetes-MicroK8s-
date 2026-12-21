@@ -77,7 +77,7 @@ kubectl apply -f containers-data-exchange.yaml
 kubectl get pods -l app=data-exchange
 ```
 
-*Скриншот:* список подов, статус `Running`.
+![*Скриншот:* список подов, статус `Running`.](running_1.png)
 
 2. **Описание пода (проверка маунтов):**
 
