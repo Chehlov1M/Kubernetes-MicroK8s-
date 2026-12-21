@@ -172,7 +172,7 @@ kubectl get pv,pvc
 kubectl get pods
 ```
 
-![*Скриншот:* PV в статусе `Available`, PVC — `Bound`.](tail_f.png)
+![*Скриншот:* PV в статусе `Available`, PVC — `Bound`.](bound_2.png)
 
 
 2. **Проверка маунтов в поде:**
@@ -181,7 +181,8 @@ kubectl get pods
 kubectl describe pod -l app=data-exchange-pvc
 ```
 
-*Скриншот:* `volumeMounts` и привязка к PVC.
+![*Скриншот:* `volumeMounts` и привязка к PVC.](data_exchange_2.png)
+
 
 3. **Чтение данных в реальном времени:**
 
@@ -190,7 +191,8 @@ POD=$(kubectl get pod -l app=data-exchange-pvc -o name)
 kubectl exec $POD -c multitool -- tail -f /data/pv-file.txt
 ```
 
-*Скриншот:* строки появляются каждые 5 секунд.
+![*Скриншот:* строки появляются каждые 5 секунд.](tail_2.png)
+
 
 4. **Удаление Deployment и PVC:**
 
@@ -200,7 +202,8 @@ kubectl delete pvc pvc-local
 kubectl describe pv pv-local
 ```
 
-*Скриншот:* статус PV — `Released`, в описании есть `claimRef` (он мешает повторному бинду).
+![*Скриншот:* статус PV — `Released`, в описании есть `claimRef` (он мешает повторному бинду).](released.png)
+
 
 5. **Проверка данных на ноде:**
 
@@ -209,7 +212,8 @@ ls -la /data/pv-local
 cat /data/pv-local/pv-file.txt
 ```
 
-*Скриншот:* файл существует, данные сохранились.
+![*Скриншот:* файл существует, данные сохранились.](pv_local.png)
+
 
 6. **Удаление PV и повторная проверка:**
 
@@ -219,7 +223,8 @@ ls -la /data/pv-local
 cat /data/pv-local/pv-file.txt
 ```
 
-*Скриншот:* директория и файл остались на диске.
+![*Скриншот:* директория и файл остались на диске.](pv_file.png)
+
 
 ### Пояснения 
 
